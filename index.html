@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akash Samanta</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:    #0a0c12;
+    --deep:   #0d1b2a;
+    --navy:   #112240;
+    --mid:    #1a3a5c;
+    --steel:  #2e5a8a;
+    --sky:    #4b8fc4;
+    --ice:    #a8c8e8;
+    --frost:  #dceef8;
+    --white:  #f4f8fc;
+    --line:   rgba(74,143,196,0.18);
+    --glow:   rgba(74,143,196,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 5vw;
+    background: rgba(10,12,18,0.82);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--sky);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--ice);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--sky); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 0 5vw;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 80% 50%, rgba(17,34,64,0.95) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 80% at 10% 50%, rgba(30,58,138,0.25) 0%, transparent 70%);
+  }
+  /* Animated grid lines */
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 30%, transparent 100%);
+    animation: gridDrift 20s linear infinite;
+  }
+  @keyframes gridDrift { from { background-position: 0 0; } to { background-position: 60px 60px; } }
+
+  .hero-content { position: relative; z-index: 1; max-width: 700px; }
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--sky);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block; width: 32px; height: 1px; background: var(--sky);
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--white);
+    margin-bottom: 0.2em;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--sky);
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--ice);
+    max-width: 480px;
+    margin: 1.5rem 0 2.5rem;
+    font-weight: 300;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 0.8rem 2rem;
+    border: 1px solid var(--sky);
+    color: var(--sky);
+    font-size: 0.8rem;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.25s, color 0.25s;
+  }
+  .hero-cta:hover { background: var(--sky); color: var(--ink); }
+  .hero-cta svg { width: 14px; height: 14px; }
+
+  /* Signature element: floating music notes */
+  .notes-float {
+    position: absolute; right: 8vw; top: 50%; transform: translateY(-50%);
+    z-index: 1; opacity: 0.07;
+    font-size: 10rem;
+    user-select: none; pointer-events: none;
+    animation: noteFloat 6s ease-in-out infinite alternate;
+    line-height: 1;
+  }
+  @keyframes noteFloat {
+    from { transform: translateY(-52%) rotate(-5deg); }
+    to   { transform: translateY(-48%) rotate(5deg); }
+  }
+
+  /* ── SECTIONS SHARED ── */
+  section { padding: 6rem 5vw; }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--sky);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .section-label::after {
+    content: ''; flex: 1 1 0; max-width: 60px; height: 1px; background: var(--steel);
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 3rem;
+    line-height: 1.15;
+  }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--deep); }
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .edu-card {
+    border: 1px solid var(--line);
+    padding: 2rem;
+    background: linear-gradient(135deg, rgba(17,34,64,0.6), rgba(10,12,18,0.4));
+    position: relative; overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .edu-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--sky), transparent);
+    opacity: 0; transition: opacity 0.25s;
+  }
+  .edu-card:hover { border-color: var(--steel); transform: translateY(-3px); }
+  .edu-card:hover::before { opacity: 1; }
+  .edu-qual {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--sky);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .edu-inst {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+    line-height: 1.2;
+  }
+  .edu-meta { font-size: 0.8rem; color: var(--ice); }
+  .edu-score {
+    margin-top: 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--sky);
+  }
+
+  /* ── ACHIEVEMENTS ── */
+  #achievements { background: var(--ink); }
+  .achieve-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  @media (max-width: 640px) { .achieve-grid { grid-template-columns: 1fr; } }
+  .achieve-col h3 {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--sky);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .achieve-item {
+    display: flex; gap: 1rem; margin-bottom: 1.2rem;
+    align-items: flex-start;
+  }
+  .achieve-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--sky); margin-top: 0.55rem; flex-shrink: 0;
+  }
+  .achieve-text { font-size: 0.88rem; color: var(--frost); line-height: 1.6; }
+
+  /* ── INTERNSHIPS ── */
+  #internships { background: var(--deep); }
+  .intern-list { display: flex; flex-direction: column; gap: 2.5rem; }
+  .intern-card {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 2rem;
+    padding: 2.5rem;
+    border: 1px solid var(--line);
+    background: rgba(17,34,64,0.3);
+    transition: border-color 0.25s;
+  }
+  .intern-card:hover { border-color: var(--steel); }
+  @media (max-width: 640px) { .intern-card { grid-template-columns: 1fr; gap: 1rem; } }
+  .intern-meta { border-right: 1px solid var(--line); padding-right: 2rem; }
+  @media (max-width: 640px) { .intern-meta { border-right: none; border-bottom: 1px solid var(--line); padding: 0 0 1rem; } }
+  .intern-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+  .intern-org {
+    font-size: 0.85rem;
+    color: var(--sky);
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+  }
+  .intern-dur {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--ice);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .intern-points { list-style: none; }
+  .intern-points li {
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.88rem;
+    color: var(--frost);
+    display: flex; align-items: flex-start; gap: 0.8rem;
+  }
+  .intern-points li:last-child { border-bottom: none; }
+  .intern-points li::before {
+    content: '→';
+    color: var(--sky); flex-shrink: 0; margin-top: 0.05rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+  }
+
+  /* ── MUSIC ── */
+  #music {
+    background: linear-gradient(180deg, var(--ink) 0%, var(--navy) 100%);
+    position: relative; overflow: hidden;
+  }
+  .music-bg-note {
+    position: absolute; right: -2rem; bottom: -3rem;
+    font-size: 22rem; opacity: 0.03; z-index: 0;
+    user-select: none; pointer-events: none;
+  }
+  .music-inner { position: relative; z-index: 1; }
+  .music-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  @media (max-width: 640px) { .music-grid { grid-template-columns: 1fr; } }
+  .music-card {
+    padding: 2rem;
+    border: 1px solid var(--line);
+    background: rgba(17,34,64,0.4);
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .music-card:hover { border-color: var(--sky); transform: translateY(-3px); }
+  .music-card-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+    display: block;
+    filter: saturate(0) brightness(2);
+    opacity: 0.6;
+  }
+  .music-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .music-card p { font-size: 0.85rem; color: var(--ice); line-height: 1.6; }
+
+  .instruments {
+    margin-top: 2.5rem;
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .instrument-pill {
+    padding: 0.45rem 1.1rem;
+    border: 1px solid var(--steel);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ice);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── CERTIFICATIONS ── */
+  #certifications { background: var(--ink); }
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
+  .cert-card {
+    padding: 1.8rem;
+    border: 1px solid var(--line);
+    background: rgba(17,34,64,0.25);
+    transition: border-color 0.25s;
+    display: flex; flex-direction: column; gap: 0.5rem;
+  }
+  .cert-card:hover { border-color: var(--sky); }
+  .cert-provider {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--sky);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .cert-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.3;
+  }
+  .cert-score {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.1rem;
+    color: var(--sky);
+    font-weight: 700;
+    margin-top: auto;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--deep);
+    text-align: center;
+    padding: 8rem 5vw;
+  }
+  .contact-email {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-style: italic;
+    color: var(--sky);
+    text-decoration: none;
+    display: inline-block;
+    margin: 1.5rem 0;
+    border-bottom: 1px solid var(--steel);
+    padding-bottom: 0.3rem;
+    transition: color 0.2s;
+  }
+  .contact-email:hover { color: var(--ice); }
+  .contact-phone {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--ice);
+    letter-spacing: 0.1em;
+    margin-top: 0.5rem;
+  }
+  .contact-loc {
+    font-size: 0.85rem;
+    color: var(--ice);
+    opacity: 0.6;
+    margin-top: 0.4rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 2rem 5vw;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--line);
+  }
+  footer p {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--ice);
+    opacity: 0.4;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { transition: none; opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AS</div>
+  <ul class="nav-links">
+    <li><a href="#education">Education</a></li>
+    <li><a href="#internships">Experience</a></li>
+    <li><a href="#music">Music</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="notes-float">♩♪</div>
+  <div class="hero-content">
+    <div class="hero-tag">Portfolio</div>
+    <h1>Akash<br><em>Samanta</em></h1>
+    <p class="hero-sub">MBA student at XIMB · CAT 93.38 percentile · Economics graduate, HR professional, and freelance musician.</p>
+    <a class="hero-cta" href="#internships">
+      View Experience
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Academic Background</div>
+  <h2>Education</h2>
+  <div class="edu-grid">
+    <div class="edu-card reveal" style="border-color: var(--steel); background: linear-gradient(135deg, rgba(30,58,138,0.35), rgba(10,12,18,0.5));">
+      <div class="edu-qual">MBA — Business Management</div>
+      <div class="edu-inst">Xavier Institute of Management, Bhubaneswar</div>
+      <div class="edu-meta">2026 – 2028 &nbsp;·&nbsp; Currently Enrolled</div>
+      <div style="margin-top:1rem; display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">
+        <div class="edu-score" style="margin-top:0;">CAT 93.38%ile</div>
+        <span style="font-family:'Space Mono',monospace; font-size:0.65rem; color:var(--sky); border:1px solid var(--sky); padding:0.25rem 0.6rem; letter-spacing:0.1em; text-transform:uppercase;">XIMB</span>
+      </div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-qual">B.Sc. (Hons) Economics</div>
+      <div class="edu-inst">Seth Anandram Jaipuria College</div>
+      <div class="edu-meta">Graduated 2024</div>
+      <div class="edu-score">7.46 / 10</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-qual">Class XII — ISC</div>
+      <div class="edu-inst">St. Xavier's Institution</div>
+      <div class="edu-meta">2021</div>
+      <div class="edu-score">90.25%</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-qual">Class X — ICSE</div>
+      <div class="edu-inst">St. Xavier's Institution</div>
+      <div class="edu-meta">2019</div>
+      <div class="edu-score">90.40%</div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-label">Recognitions</div>
+  <h2>Achievements</h2>
+  <div class="achieve-grid reveal">
+    <div class="achieve-col">
+      <h3>Scholarships</h3>
+      <div class="achieve-item">
+        <div class="achieve-dot"></div>
+        <div class="achieve-text">Academic Scholarship — 6-month tuition fee waiver in Class XI for strong performance in Class X</div>
+      </div>
+      <div class="achieve-item">
+        <div class="achieve-dot"></div>
+        <div class="achieve-text">Cash award of ₹3,000 for academic excellence in Class X</div>
+      </div>
+    </div>
+    <div class="achieve-col">
+      <h3>Awards</h3>
+      <div class="achieve-item">
+        <div class="achieve-dot"></div>
+        <div class="achieve-text">Certificates of Excellence by CESC Limited for academic excellence in Class X and Class XII</div>
+      </div>
+      <div class="achieve-item">
+        <div class="achieve-dot"></div>
+        <div class="achieve-text">School Certificates of Excellence for scholastic achievement in Class X</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERNSHIPS -->
+<section id="internships">
+  <div class="section-label">Work Experience</div>
+  <h2>Internships</h2>
+  <div class="intern-list">
+
+    <div class="intern-card reveal">
+      <div class="intern-meta">
+        <div class="intern-role">HR Intern</div>
+        <div class="intern-org">Top Trove Foundation</div>
+        <div class="intern-dur">1 Month</div>
+      </div>
+      <ul class="intern-points">
+        <li>Sourced and screened candidates via LinkedIn for HR roles, maintaining accurate hiring data in Excel to support end-to-end recruitment</li>
+        <li>Shortlisted 23 profiles, enabling 12 successful hires</li>
+        <li>Secured 2nd position in an internal internship quiz competition</li>
+      </ul>
+    </div>
+
+    <div class="intern-card reveal">
+      <div class="intern-meta">
+        <div class="intern-role">HR Intern</div>
+        <div class="intern-org">Subhansh Sewa Trust</div>
+        <div class="intern-dur">1 Month</div>
+      </div>
+      <ul class="intern-points">
+        <li>LinkedIn-based sourcing and screening for HR and fundraising roles, shortlisting 20 candidates with 11 successful selections</li>
+        <li>Maintained and updated candidate records in Excel for accurate recruitment tracking</li>
+        <li>Conducted preliminary interviews to assess suitability and support hiring requirements</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- MUSIC -->
+<section id="music">
+  <div class="music-bg-note">♬</div>
+  <div class="music-inner">
+    <div class="section-label">Creative Pursuit</div>
+    <h2>Music</h2>
+    <div class="music-grid reveal">
+      <div class="music-card">
+        <span class="music-card-icon">🏆</span>
+        <h4>Competition Wins</h4>
+        <p>1st place at an intra-college singing competition. 2nd place at an inter-college competition with participants from colleges across Kolkata.</p>
+      </div>
+      <div class="music-card">
+        <span class="music-card-icon">🎵</span>
+        <h4>Original Compositions</h4>
+        <p>Freelance musician with original tracks live on Spotify. Performing at events and open mics, building genuine stage presence and audience connection.</p>
+      </div>
+    </div>
+    <div class="instruments reveal">
+      <span class="instrument-pill">Vocals</span>
+      <span class="instrument-pill">Guitar</span>
+      <span class="instrument-pill">Ukulele</span>
+      <span class="instrument-pill">Cajon</span>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-label">Continuous Learning</div>
+  <h2>Certifications</h2>
+  <div class="cert-grid reveal">
+    <div class="cert-card">
+      <div class="cert-provider">IIM Bangalore</div>
+      <div class="cert-name">Equity Stock Market</div>
+      <div class="cert-score">84%</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-provider">IIM Bangalore</div>
+      <div class="cert-name">Essentials of Marketing</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-provider">Udemy — Kyle Pew</div>
+      <div class="cert-name">Microsoft Excel — Beginner to Advanced</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label" style="justify-content:center">Get In Touch</div>
+  <h2 style="margin-bottom:0.5rem">Let's Connect</h2>
+  <p style="color:var(--ice); opacity:0.7; font-size:0.9rem">Reach out for opportunities, collaborations, or a conversation.</p>
+  <a class="contact-email" href="mailto:akashkreationz359@gmail.com">akashkreationz359@gmail.com</a>
+  <div class="contact-phone">+91 8240250752</div>
+  <div class="contact-loc">Birati, Kolkata</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2024 Akash Samanta</p>
+  <p>Built with intent.</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
